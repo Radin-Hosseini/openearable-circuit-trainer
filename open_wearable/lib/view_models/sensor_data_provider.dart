@@ -21,7 +21,8 @@ class SensorDataProvider with ChangeNotifier {
     required this.sensor,
     this.timeWindow = 5,
   }) {
-    _timestampCutoffMs = pow(10, -sensor.timestampExponent).toInt() * timeWindow;
+    _timestampCutoffMs =
+        pow(10, -sensor.timestampExponent).toInt() * timeWindow;
     _listenToStream();
   }
 

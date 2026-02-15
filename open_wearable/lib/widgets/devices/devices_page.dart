@@ -40,7 +40,8 @@ class _DevicesPageState extends State<DevicesPage> {
     );
   }
 
-  Widget _buildSmallScreenLayout(BuildContext context, WearablesProvider wearablesProvider) {
+  Widget _buildSmallScreenLayout(
+      BuildContext context, WearablesProvider wearablesProvider,) {
     return PlatformScaffold(
       appBar: PlatformAppBar(
         title: PlatformText("Devices"),
@@ -73,7 +74,8 @@ class _DevicesPageState extends State<DevicesPage> {
     );
   }
 
-  Widget _buildSmallScreenContent(BuildContext context, WearablesProvider wearablesProvider) {
+  Widget _buildSmallScreenContent(
+      BuildContext context, WearablesProvider wearablesProvider,) {
     if (wearablesProvider.wearables.isEmpty) {
       return RefreshIndicator(
         onRefresh: () async {
@@ -170,7 +172,6 @@ class _DevicesPageState extends State<DevicesPage> {
   }
 }
 
-
 // MARK: DeviceRow
 
 /// This widget represents a single device in the list/grid.
@@ -233,19 +234,21 @@ class DeviceRow extends StatelessWidget {
                             .bodyLarge
                             ?.copyWith(fontWeight: FontWeight.bold),
                       ),
-                      Row(children: [
-                        BatteryStateView(device: _device),
-                        if (_device is StereoDevice)
-                          Padding(
-                            padding: EdgeInsets.only(left: 8.0),
-                            child: StereoPosLabel(device: _device as StereoDevice),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-                Spacer(),
-                if (_device is DeviceIdentifier)
+                      Row(
+                        children: [
+                          BatteryStateView(device: _device),
+                          if (_device is StereoDevice)
+                            Padding(
+                              padding: EdgeInsets.only(left: 8.0),
+                              child: StereoPosLabel(
+                                  device: _device as StereoDevice,),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  Spacer(),
+                  if (_device is DeviceIdentifier)
                     FutureBuilder(
                       future:
                           (_device as DeviceIdentifier).readDeviceIdentifier(),

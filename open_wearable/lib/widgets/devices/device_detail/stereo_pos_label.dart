@@ -14,8 +14,7 @@ class StereoPosLabel extends StatelessWidget {
     return FutureBuilder(
       future: device.position,
       builder: (context, snapshot) {
-        if (snapshot.connectionState ==
-            ConnectionState.waiting) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
           return PlatformCircularProgressIndicator();
         }
         if (snapshot.hasError) {

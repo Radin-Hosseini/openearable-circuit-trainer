@@ -72,7 +72,8 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
                     if (widget.device is StereoDevice)
                       Padding(
                         padding: const EdgeInsets.only(left: 8.0),
-                        child: StereoPosLabel(device: widget.device as StereoDevice),
+                        child: StereoPosLabel(
+                            device: widget.device as StereoDevice,),
                       ),
                   ],
                 ),
@@ -81,7 +82,8 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    if (widget.device is SystemDevice && (widget.device as SystemDevice).isConnectedViaSystem)
+                    if (widget.device is SystemDevice &&
+                        (widget.device as SystemDevice).isConnectedViaSystem)
                       PlatformElevatedButton(
                         child: PlatformText("Forget Device"),
                         onPressed: () {
@@ -90,10 +92,13 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
                             context: context,
                             builder: (_) => PlatformAlertDialog(
                               title: PlatformText('Forget'),
-                              content: PlatformText('To disconnect this device permanently, please go to your system Bluetooth settings and ignore the device from there.'),
+                              content: PlatformText(
+                                  'To disconnect this device permanently, please go to your system Bluetooth settings and ignore the device from there.',),
                               actions: <Widget>[
                                 PlatformDialogAction(
-                                  cupertino: (_, __) => CupertinoDialogActionData(isDefaultAction: true),
+                                  cupertino: (_, __) =>
+                                      CupertinoDialogActionData(
+                                          isDefaultAction: true,),
                                   child: PlatformText('OK'),
                                   onPressed: () => Navigator.of(context).pop(),
                                 ),
@@ -122,7 +127,8 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
                 device: widget.device as MicrophoneManager,
               ),
             // MARK: Device info
-            PlatformText("Device Info", style: Theme.of(context).textTheme.titleSmall),
+            PlatformText("Device Info",
+                style: Theme.of(context).textTheme.titleSmall,),
             PlatformListTile(
               title: PlatformText(
                 "Bluetooth Address",
@@ -163,53 +169,56 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
                   "Firmware Version",
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
-                subtitle: Row(children: [
-                  FutureBuilder(
-                    future: (widget.device as DeviceFirmwareVersion)
-                        .readDeviceFirmwareVersion(),
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.done) {
-                        return PlatformText(snapshot.data.toString());
-                      } else {
-                        return Align(
-                          alignment: Alignment.centerLeft,
-                          child: SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: PlatformCircularProgressIndicator(),
-                          ),
-                        );
-                      }
-                    },
-                  ),
-                  FutureBuilder(
-                    future: (widget.device as DeviceFirmwareVersion)
-                        .checkFirmwareSupport(),
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.done) {
-                        switch (snapshot.data) {
-                          case FirmwareSupportStatus.supported:
-                            return SizedBox.shrink();
-                          case FirmwareSupportStatus.tooNew:
-                          case FirmwareSupportStatus.tooOld:
-                            return Padding(
-                              padding: const EdgeInsets.only(left: 8.0),
-                              child: Icon(Icons.warning, color: Colors.orange),
-                            );
-                          case FirmwareSupportStatus.unknown:
-                            return Padding(
-                              padding: const EdgeInsets.only(left: 8.0),
-                              child: Icon(Icons.help, color: Colors.grey),
-                            );
-                          default:
-                            return Container();
+                subtitle: Row(
+                  children: [
+                    FutureBuilder(
+                      future: (widget.device as DeviceFirmwareVersion)
+                          .readDeviceFirmwareVersion(),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done) {
+                          return PlatformText(snapshot.data.toString());
+                        } else {
+                          return Align(
+                            alignment: Alignment.centerLeft,
+                            child: SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: PlatformCircularProgressIndicator(),
+                            ),
+                          );
                         }
-                      } else {
-                        return Container();
-                      }
-                    },
-                  ),
-                ],),
+                      },
+                    ),
+                    FutureBuilder(
+                      future: (widget.device as DeviceFirmwareVersion)
+                          .checkFirmwareSupport(),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done) {
+                          switch (snapshot.data) {
+                            case FirmwareSupportStatus.supported:
+                              return SizedBox.shrink();
+                            case FirmwareSupportStatus.tooNew:
+                            case FirmwareSupportStatus.tooOld:
+                              return Padding(
+                                padding: const EdgeInsets.only(left: 8.0),
+                                child:
+                                    Icon(Icons.warning, color: Colors.orange),
+                              );
+                            case FirmwareSupportStatus.unknown:
+                              return Padding(
+                                padding: const EdgeInsets.only(left: 8.0),
+                                child: Icon(Icons.help, color: Colors.grey),
+                              );
+                            default:
+                              return Container();
+                          }
+                        } else {
+                          return Container();
+                        }
+                      },
+                    ),
+                  ],
+                ),
                 trailing: PlatformIconButton(
                   icon: Icon(Icons.upload),
                   onPressed: () {
@@ -220,12 +229,12 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
                         builder: (_) => PlatformAlertDialog(
                           title: PlatformText('Firmware Update'),
                           content: PlatformText(
-                            'Firmware update is not supported on this platform. '
-                            'Please use an Android device or J-Link to update the firmware.'
-                          ),
+                              'Firmware update is not supported on this platform. '
+                              'Please use an Android device or J-Link to update the firmware.'),
                           actions: <Widget>[
                             PlatformDialogAction(
-                              cupertino: (_, __) => CupertinoDialogActionData(isDefaultAction: true),
+                              cupertino: (_, __) => CupertinoDialogActionData(
+                                  isDefaultAction: true,),
                               child: PlatformText('OK'),
                               onPressed: () => Navigator.of(context).pop(),
                             ),
@@ -382,12 +391,13 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
                       children: [
                         PlatformListTile(
                           title: PlatformText("Battery Temperature"),
-                          subtitle:
-                              PlatformText("${healthStatus.currentTemperature} °C"),
+                          subtitle: PlatformText(
+                              "${healthStatus.currentTemperature} °C",),
                         ),
                         PlatformListTile(
                           title: PlatformText("Battery Cycle Count"),
-                          subtitle: PlatformText("${healthStatus.cycleCount} cycles"),
+                          subtitle:
+                              PlatformText("${healthStatus.cycleCount} cycles"),
                         ),
                       ],
                     );

@@ -9,7 +9,6 @@ import 'package:provider/provider.dart';
 import '../../view_models/sensor_recorder_provider.dart';
 import '../devices/connect_devices_page.dart';
 
-
 class SensorPage extends StatelessWidget {
   const SensorPage({super.key});
 
@@ -75,9 +74,7 @@ class SensorPage extends StatelessWidget {
                   },
                 ),
               ),
-
               SensorValuesPage(),
-
               LocalRecorderView(),
             ],
           ),
@@ -95,7 +92,9 @@ class _RecordingIndicator extends StatelessWidget {
     return Consumer<SensorRecorderProvider>(
       builder: (context, recorderProvider, child) {
         return Icon(
-          recorderProvider.isRecording ? Icons.fiber_manual_record : Icons.fiber_manual_record_outlined,
+          recorderProvider.isRecording
+              ? Icons.fiber_manual_record
+              : Icons.fiber_manual_record_outlined,
           color: recorderProvider.isRecording ? Colors.red : Colors.grey,
         );
       },

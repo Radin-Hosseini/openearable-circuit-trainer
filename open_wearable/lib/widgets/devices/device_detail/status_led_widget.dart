@@ -7,7 +7,8 @@ import 'rgb_control.dart';
 class StatusLEDControlWidget extends StatefulWidget {
   final StatusLed statusLED;
   final RgbLed rgbLed;
-  const StatusLEDControlWidget({super.key, required this.statusLED, required this.rgbLed});
+  const StatusLEDControlWidget(
+      {super.key, required this.statusLED, required this.rgbLed,});
 
   @override
   State<StatusLEDControlWidget> createState() => _StatusLEDControlWidgetState();
@@ -19,12 +20,12 @@ class _StatusLEDControlWidgetState extends State<StatusLEDControlWidget> {
   @override
   Widget build(BuildContext context) {
     return PlatformListTile(
-      title: PlatformText("Override LED Color", style: Theme.of(context).textTheme.bodyLarge),
+      title: PlatformText("Override LED Color",
+          style: Theme.of(context).textTheme.bodyLarge,),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (_overrideColor)
-            RgbControlView(rgbLed: widget.rgbLed),
+          if (_overrideColor) RgbControlView(rgbLed: widget.rgbLed),
           PlatformSwitch(
             value: _overrideColor,
             onChanged: (value) async {

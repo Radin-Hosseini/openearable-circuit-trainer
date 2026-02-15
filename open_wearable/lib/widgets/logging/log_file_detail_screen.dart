@@ -26,8 +26,7 @@ class _LogFileDetailScreenState extends State<LogFileDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final fileName =
-        widget.file.path.split(Platform.pathSeparator).last;
+    final fileName = widget.file.path.split(Platform.pathSeparator).last;
 
     return Scaffold(
       appBar: AppBar(

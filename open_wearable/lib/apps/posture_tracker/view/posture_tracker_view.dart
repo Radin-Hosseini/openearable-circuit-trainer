@@ -22,41 +22,57 @@ class _PostureTrackerViewState extends State<PostureTrackerView> {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<PostureTrackerViewModel>(
-        create: (context) => PostureTrackerViewModel(widget._tracker,
-            BadPostureReminder(attitudeTracker: widget._tracker),),
-        builder: (context, child) => Consumer<PostureTrackerViewModel>(
-            builder: (context, postureTrackerViewModel, child) => Scaffold(
-                  appBar: AppBar(
-                    title: PlatformText("Posture Tracker"),
-                    actions: [
-                      IconButton(
-                          onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      SettingsView(postureTrackerViewModel),),),
-                          icon: Icon(Icons.settings),),
-                    ],
+      create: (context) => PostureTrackerViewModel(
+        widget._tracker,
+        BadPostureReminder(attitudeTracker: widget._tracker),
+      ),
+      builder: (context, child) => Consumer<PostureTrackerViewModel>(
+        builder: (context, postureTrackerViewModel, child) => Scaffold(
+          appBar: AppBar(
+            title: PlatformText("Posture Tracker"),
+            actions: [
+              IconButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => SettingsView(postureTrackerViewModel),
                   ),
-                  body: Center(
-                    child: this._buildContentView(postureTrackerViewModel),
-                  ),
-                  backgroundColor: Theme.of(context).colorScheme.surface,
-                ),),);
+                ),
+                icon: Icon(Icons.settings),
+              ),
+            ],
+          ),
+          body: Center(
+            child: this._buildContentView(postureTrackerViewModel),
+          ),
+          backgroundColor: Theme.of(context).colorScheme.surface,
+        ),
+      ),
+    );
   }
 
   Widget _buildContentView(PostureTrackerViewModel postureTrackerViewModel) {
     var headViews = this._createHeadViews(postureTrackerViewModel);
-    return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      ...headViews.map((e) => FractionallySizedBox(
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        ...headViews.map(
+          (e) => FractionallySizedBox(
             widthFactor: .7,
             child: e,
-          ),),
-      this._buildTrackingButton(postureTrackerViewModel),
-    ],);
+          ),
+        ),
+        this._buildTrackingButton(postureTrackerViewModel),
+      ],
+    );
   }
 
-  Widget _buildHeadView(String headAssetPath, String neckAssetPath,
-      AlignmentGeometry headAlignment, double roll, double angleThreshold,) {
+  Widget _buildHeadView(
+    String headAssetPath,
+    String neckAssetPath,
+    AlignmentGeometry headAlignment,
+    double roll,
+    double angleThreshold,
+  ) {
     return Padding(
       padding: const EdgeInsets.all(5),
       child: PostureRollView(
@@ -69,58 +85,63 @@ class _PostureTrackerViewState extends State<PostureTrackerView> {
     );
   }
 
-  List<Widget> _createHeadViews(PostureTrackerViewModel postureTrackerViewModel) {
+  List<Widget> _createHeadViews(
+      PostureTrackerViewModel postureTrackerViewModel,) {
     return [
       this._buildHeadView(
-          "lib/apps/posture_tracker/assets/Head_Front.png",
-          "lib/apps/posture_tracker/assets/Neck_Front.png",
-          Alignment.center.add(Alignment(0, 0.3)),
-          postureTrackerViewModel.attitude.roll,
-          postureTrackerViewModel.badPostureSettings.rollAngleThreshold
-              .toDouble(),),
+        "lib/apps/posture_tracker/assets/Head_Front.png",
+        "lib/apps/posture_tracker/assets/Neck_Front.png",
+        Alignment.center.add(Alignment(0, 0.3)),
+        postureTrackerViewModel.attitude.roll,
+        postureTrackerViewModel.badPostureSettings.rollAngleThreshold
+            .toDouble(),
+      ),
       this._buildHeadView(
-          "lib/apps/posture_tracker/assets/Head_Side.png",
-          "lib/apps/posture_tracker/assets/Neck_Side.png",
-          Alignment.center.add(Alignment(0, 0.3)),
-          -postureTrackerViewModel.attitude.pitch,
-          postureTrackerViewModel.badPostureSettings.pitchAngleThreshold
-              .toDouble(),),
+        "lib/apps/posture_tracker/assets/Head_Side.png",
+        "lib/apps/posture_tracker/assets/Neck_Side.png",
+        Alignment.center.add(Alignment(0, 0.3)),
+        -postureTrackerViewModel.attitude.pitch,
+        postureTrackerViewModel.badPostureSettings.pitchAngleThreshold
+            .toDouble(),
+      ),
     ];
   }
 
   Widget _buildTrackingButton(PostureTrackerViewModel postureTrackerViewModel) {
-    return Column(children: [
-      ElevatedButton(
-        onPressed: postureTrackerViewModel.isAvailable
-            ? () {
-                postureTrackerViewModel.isTracking
-                    ? postureTrackerViewModel.stopTracking()
-                    : postureTrackerViewModel.startTracking();
-              }
-            : null,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: !postureTrackerViewModel.isTracking
-              ? Color(0xff77F2A1)
-              : Color(0xfff27777),
-          foregroundColor: Colors.black,
+    return Column(
+      children: [
+        ElevatedButton(
+          onPressed: postureTrackerViewModel.isAvailable
+              ? () {
+                  postureTrackerViewModel.isTracking
+                      ? postureTrackerViewModel.stopTracking()
+                      : postureTrackerViewModel.startTracking();
+                }
+              : null,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: !postureTrackerViewModel.isTracking
+                ? Color(0xff77F2A1)
+                : Color(0xfff27777),
+            foregroundColor: Colors.black,
+          ),
+          child: postureTrackerViewModel.isTracking
+              ? PlatformText("Stop Tracking")
+              : PlatformText("Start Tracking"),
         ),
-        child: postureTrackerViewModel.isTracking
-            ? PlatformText("Stop Tracking")
-            : PlatformText("Start Tracking"),
-      ),
-      Visibility(
-        visible: !postureTrackerViewModel.isAvailable,
-        maintainState: true,
-        maintainAnimation: true,
-        maintainSize: true,
-        child: PlatformText(
-          "No Earable Connected",
-          style: TextStyle(
-            color: Colors.red,
-            fontSize: 12,
+        Visibility(
+          visible: !postureTrackerViewModel.isAvailable,
+          maintainState: true,
+          maintainAnimation: true,
+          maintainSize: true,
+          child: PlatformText(
+            "No Earable Connected",
+            style: TextStyle(
+              color: Colors.red,
+              fontSize: 12,
+            ),
           ),
         ),
-      ),
-    ],);
+      ],
+    );
   }
 }

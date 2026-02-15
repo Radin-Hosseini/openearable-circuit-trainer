@@ -34,7 +34,8 @@ class FotaWarningPage extends StatelessWidget {
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 600),
-              child: DefaultTextStyle.merge( // <<– base style for everything
+              child: DefaultTextStyle.merge(
+                // <<– base style for everything
                 style: baseTextStyle ?? const TextStyle(fontSize: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,11 +52,10 @@ class FotaWarningPage extends StatelessWidget {
                         const SizedBox(width: 12),
                         Text(
                           'Warning',
-                          style: (baseTextStyle ?? const TextStyle())
-                              .copyWith(
-                                fontWeight: FontWeight.bold,
-                                fontSize: (baseTextStyle?.fontSize ?? 16) + 2,
-                              ),
+                          style: (baseTextStyle ?? const TextStyle()).copyWith(
+                            fontWeight: FontWeight.bold,
+                            fontSize: (baseTextStyle?.fontSize ?? 16) + 2,
+                          ),
                         ),
                       ],
                     ),
@@ -135,7 +135,8 @@ class FotaWarningPage extends StatelessWidget {
                             _NumberedStep(
                               number: '4.',
                               text: TextSpan(
-                                text: "Keep OpenEarable disconnected from charger during the update.",
+                                text:
+                                    "Keep OpenEarable disconnected from charger during the update.",
                               ),
                             ),
                             SizedBox(height: 8),
@@ -212,8 +213,8 @@ class _NumberedStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final baseStyle = Theme.of(context).textTheme.bodyLarge ??
-        const TextStyle(fontSize: 16);
+    final baseStyle =
+        Theme.of(context).textTheme.bodyLarge ?? const TextStyle(fontSize: 16);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_platform_widgets/flutter_platform_widgets.dart';
 import 'package:open_earable_flutter/open_earable_flutter.dart' hide logger;
+import 'package:open_wearable/models/airpods_wearable.dart';
 import 'package:open_wearable/view_models/wearables_provider.dart';
 import 'package:open_wearable/widgets/fota/fota_warning_page.dart';
 import 'package:provider/provider.dart';
@@ -27,6 +29,7 @@ class _ConnectDevicesPageState extends State<ConnectDevicesPage> {
 
   List<DiscoveredDevice> discoveredDevices = [];
   Map<String, bool> connectingDevices = {};
+  bool _isConnectingAirPods = false;
 
   @override
   void initState() {
@@ -75,6 +78,17 @@ class _ConnectDevicesPageState extends State<ConnectDevicesPage> {
               ),
             ),
             ...connectedDevicesWidgets,
+            // AirPods section (iOS only)
+            if (Platform.isIOS) ...[
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: PlatformText(
+                  'AirPods',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ),
+              _buildAirPodsRow(wearablesProvider),
+            ],
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: PlatformText(
@@ -102,6 +116,73 @@ class _ConnectDevicesPageState extends State<ConnectDevicesPage> {
       );
     }
     return const SizedBox.shrink();
+  }
+
+  Widget _buildAirPodsRow(WearablesProvider wearablesProvider) {
+    final airPods = AirPodsWearable();
+    final isConnected = wearablesProvider.wearables.any(
+      (w) => w.deviceId == airPods.deviceId,
+    );
+
+    return PlatformListTile(
+      title: PlatformText('AirPods Pro'),
+      subtitle:
+          PlatformText(isConnected ? 'Verbunden' : 'Tippen zum Verbinden'),
+      trailing: _isConnectingAirPods
+          ? const SizedBox(
+              height: 24,
+              width: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : isConnected
+              ? Icon(PlatformIcons(context).checkMark)
+              : null,
+      onTap: isConnected || _isConnectingAirPods
+          ? null
+          : () => _connectAirPods(wearablesProvider),
+    );
+  }
+
+  Future<void> _connectAirPods(WearablesProvider wearablesProvider) async {
+    setState(() {
+      _isConnectingAirPods = true;
+    });
+
+    try {
+      final airPods = AirPodsWearable();
+      final connected = await airPods.connect();
+
+      if (connected) {
+        wearablesProvider.addWearable(airPods);
+        logger.i('AirPods connected successfully');
+      } else {
+        if (mounted) {
+          showDialog(
+            context: context,
+            builder: (context) => PlatformAlertDialog(
+              title: PlatformText('AirPods nicht gefunden'),
+              content: PlatformText(
+                'Stelle sicher, dass deine AirPods verbunden sind und du sie trägst.',
+              ),
+              actions: [
+                PlatformTextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: PlatformText('OK'),
+                ),
+              ],
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      logger.e('Failed to connect AirPods: $e');
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isConnectingAirPods = false;
+        });
+      }
+    }
   }
 
   void _startScanning() async {

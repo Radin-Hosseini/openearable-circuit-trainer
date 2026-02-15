@@ -92,7 +92,6 @@ class UpdateStepView extends StatelessWidget {
                     },
                     child: PlatformText('Update Again'),
                   ),
-
                 if (state.isComplete &&
                     state.history.last is UpdateCompleteSuccess)
                   Column(

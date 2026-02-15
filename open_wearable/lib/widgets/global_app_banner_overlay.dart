@@ -46,7 +46,7 @@ class GlobalAppBannerOverlay extends StatelessWidget {
                           for (final banner in banners)
                             Padding(
                               padding:
-                                const EdgeInsets.symmetric(horizontal: 8),
+                                  const EdgeInsets.symmetric(horizontal: 8),
                               key: banner.key,
                               child: banner,
                             ),

@@ -25,17 +25,21 @@ class _HeartTrackerPageState extends State<HeartTrackerPage> {
     final sensor = widget.ppgSensor;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      SensorConfigurationProvider configProvider = Provider.of<SensorConfigurationProvider>(context, listen: false);
+      SensorConfigurationProvider configProvider =
+          Provider.of<SensorConfigurationProvider>(context, listen: false);
       SensorConfiguration configuration = sensor.relatedConfigurations.first;
 
       if (configuration is ConfigurableSensorConfiguration &&
           configuration.availableOptions.contains(StreamSensorConfigOption())) {
-        configProvider.addSensorConfigurationOption(configuration, StreamSensorConfigOption());
+        configProvider.addSensorConfigurationOption(
+            configuration, StreamSensorConfigOption(),);
       }
 
-      List<SensorConfigurationValue> values = configProvider.getSensorConfigurationValues(configuration, distinct: true);
+      List<SensorConfigurationValue> values = configProvider
+          .getSensorConfigurationValues(configuration, distinct: true);
       configProvider.addSensorConfiguration(configuration, values.first);
-      SensorConfigurationValue selectedValue = configProvider.getSelectedConfigurationValue(configuration)!;
+      SensorConfigurationValue selectedValue =
+          configProvider.getSelectedConfigurationValue(configuration)!;
       configuration.setConfiguration(selectedValue);
 
       double sampleFreq;

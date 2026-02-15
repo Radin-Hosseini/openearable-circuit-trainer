@@ -19,7 +19,9 @@ class ArcPainter extends CustomPainter {
       ..strokeWidth = 5.0;
 
     Path circlePath = Path();
-    circlePath.addOval(Rect.fromCircle(center: Offset(size.width / 2, size.height / 2), radius: min(size.width, size.height) / 2));
+    circlePath.addOval(Rect.fromCircle(
+        center: Offset(size.width / 2, size.height / 2),
+        radius: min(size.width, size.height) / 2,),);
     canvas.drawPath(circlePath, circlePaint);
 
     // Create a paint object with purple color and stroke style
@@ -42,14 +44,18 @@ class ArcPainter extends CustomPainter {
 
     // Add an arc to the path
     anglePath.addArc(
-      Rect.fromCircle(center: center, radius: radius), // create a rectangle from the center and radius
+      Rect.fromCircle(
+          center: center,
+          radius: radius,), // create a rectangle from the center and radius
       startAngle, // start angle
       endAngle, // sweep angle
     );
 
     Path angleOvershootPath = Path();
     angleOvershootPath.addArc(
-      Rect.fromCircle(center: center, radius: radius), // create a rectangle from the center and radius
+      Rect.fromCircle(
+          center: center,
+          radius: radius,), // create a rectangle from the center and radius
       startAngle + angle.sign * angleThreshold, // start angle
       angle.sign * (angle.abs() - angleThreshold), // sweep angle
     );
@@ -62,7 +68,9 @@ class ArcPainter extends CustomPainter {
 
     Path thresholdPath = Path();
     thresholdPath.addArc(
-      Rect.fromCircle(center: center, radius: radius), // create a rectangle from the center and radius
+      Rect.fromCircle(
+          center: center,
+          radius: radius,), // create a rectangle from the center and radius
       startAngle - angleThreshold, // start angle
       2 * angleThreshold, // sweep angle
     );
@@ -72,7 +80,6 @@ class ArcPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 5.0;
-
 
     // Draw the path on the canvas
     canvas.drawPath(thresholdPath, thresholdPaint);

@@ -28,7 +28,7 @@ class _SensorChartState extends State<SensorChart> {
   void initState() {
     super.initState();
     final sensor = context.read<SensorDataProvider>().sensor;
-    _axisEnabled = { for (var axis in sensor.axisNames) axis: true };
+    _axisEnabled = {for (var axis in sensor.axisNames) axis: true};
   }
 
   void _toggleAxis(String axisName, bool value) {
@@ -41,14 +41,13 @@ class _SensorChartState extends State<SensorChart> {
   @override
   Widget build(BuildContext context) {
     Sensor sensor = context.watch<SensorDataProvider>().sensor;
-    final enabledAxes = sensor.axisNames
-        .where((axis) => _axisEnabled[axis] ?? false)
-        .toList();
+    final enabledAxes =
+        sensor.axisNames.where((axis) => _axisEnabled[axis] ?? false).toList();
     final axisData = _buildAxisData(
       sensor,
       context.watch<SensorDataProvider>().sensorValues,
     );
-    
+
     return Column(
       children: [
         if (widget.allowToggleAxes)
@@ -62,8 +61,7 @@ class _SensorChartState extends State<SensorChart> {
                     value: _axisEnabled[axisName],
                     checkColor: Colors.white,
                     activeColor: _axisColor(axisName),
-                    onChanged: (value) =>
-                        _toggleAxis(axisName, value ?? false),
+                    onChanged: (value) => _toggleAxis(axisName, value ?? false),
                   ),
                   PlatformText(axisName),
                 ],
@@ -121,8 +119,9 @@ class _SensorChartState extends State<SensorChart> {
     );
   }
 
-  Map<String, List<FlSpot>> _buildAxisData(Sensor sensor, Queue<SensorValue> buffer) {
-    if (buffer.isEmpty) return { for (var axis in sensor.axisNames) axis: [] };
+  Map<String, List<FlSpot>> _buildAxisData(
+      Sensor sensor, Queue<SensorValue> buffer,) {
+    if (buffer.isEmpty) return {for (var axis in sensor.axisNames) axis: []};
 
     final scale = pow(10, -sensor.timestampExponent).toDouble();
 
@@ -155,7 +154,8 @@ class _SensorChartState extends State<SensorChart> {
       Colors.deepOrange,
       Colors.pink,
     ];
-    final index = context.read<SensorDataProvider>().sensor.axisNames.indexOf(axisName);
+    final index =
+        context.read<SensorDataProvider>().sensor.axisNames.indexOf(axisName);
     return fallbackColors[index % fallbackColors.length];
   }
 }

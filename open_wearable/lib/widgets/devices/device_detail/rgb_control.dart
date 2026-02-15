@@ -38,9 +38,9 @@ class _RgbControlViewState extends State<RgbControlView> {
               child: PlatformText('Done'),
               onPressed: () {
                 widget.rgbLed.writeLedColor(
-                  r: (255 *_currentColor.r).round(),
-                  g: (255 *_currentColor.g).round(),
-                  b: (255 *_currentColor.b).round(),
+                  r: (255 * _currentColor.r).round(),
+                  g: (255 * _currentColor.g).round(),
+                  b: (255 * _currentColor.b).round(),
                 );
                 Navigator.of(context).pop();
               },

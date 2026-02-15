@@ -136,7 +136,8 @@ class _FirmwareListState extends State<FirmwareList> {
             return Expanded(
               child: Column(
                 children: [
-                  PlatformText("Could not fetch firmware update, plase try again"),
+                  PlatformText(
+                      "Could not fetch firmware update, plase try again",),
                   const SizedBox(height: 16),
                   PlatformElevatedButton(
                     onPressed: () {

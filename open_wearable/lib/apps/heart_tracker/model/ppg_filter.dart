@@ -14,10 +14,10 @@ class PpgFilter {
 
   double _hrEstimate = 75.0;
   double _p = 1.0;
-  final double _q = 0.01;  // process noise
+  final double _q = 0.01; // process noise
   final double _r = 4.0;
-  
-  int timestampExponent;   // measurement noise
+
+  int timestampExponent; // measurement noise
 
   Stream<(int, double)>? _filteredStream;
 
@@ -33,7 +33,7 @@ class PpgFilter {
       lowCut: 0.5,
       highCut: 4,
     );
-    
+
     if (_filteredStream == null) {
       _logger.d("Creating filtered stream");
       _filteredStream = inputStream.map((event) {
@@ -63,7 +63,9 @@ class PpgFilter {
     for (int i = 0; i < raw.length; i++) {
       int start = max(0, i - radius);
       int end = min(raw.length - 1, i + radius);
-      final avg = raw.sublist(start, end + 1).map((e) => e.$2).reduce((a, b) => a + b) / (end - start + 1);
+      final avg =
+          raw.sublist(start, end + 1).map((e) => e.$2).reduce((a, b) => a + b) /
+              (end - start + 1);
       smoothed.add((raw[i].$1, avg));
     }
     return smoothed;
@@ -83,7 +85,8 @@ class PpgFilter {
       if (tCurr - lastPeak < _minPeakDistanceMs) continue;
 
       // Simple 3-point peak
-      if (vCurr > vPrev && vCurr > vNext &&
+      if (vCurr > vPrev &&
+          vCurr > vNext &&
           (vCurr - vPrev) > _minProminence &&
           (vCurr - vNext) > _minProminence) {
         peakTimestamps.add(tCurr);
@@ -104,7 +107,8 @@ class PpgFilter {
       buffer.removeWhere((event) => event.$1 < timestamp - windowDurationMs);
 
       if ((buffer.last.$1 - buffer.first.$1) < windowDurationMs / 2) {
-        _logger.d("waiting to fill buffer, time difference: ${buffer.last.$1 - buffer.first.$1}");
+        _logger.d(
+            "waiting to fill buffer, time difference: ${buffer.last.$1 - buffer.first.$1}",);
         continue;
       }
 
@@ -112,7 +116,8 @@ class PpgFilter {
 
       // Need at least 2 peaks to compute HR
       if (peakTimestamps.length < 2) {
-        _logger.w("not enough peaks ${peakTimestamps.length}, in buffer of size ${buffer.length}");
+        _logger.w(
+            "not enough peaks ${peakTimestamps.length}, in buffer of size ${buffer.length}",);
         continue;
       }
 

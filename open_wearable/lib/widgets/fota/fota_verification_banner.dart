@@ -54,19 +54,21 @@ class _FotaVerificationBannerState extends State<FotaVerificationBanner> {
 
   @override
   Widget build(BuildContext context) {
-    final baseStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.white) ?? const TextStyle(color: Colors.white);
+    final baseStyle =
+        Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.white) ??
+            const TextStyle(color: Colors.white);
 
     return Text.rich(
       TextSpan(
-      style: baseStyle,
-      children: [
-        TextSpan(text: "Firmware verification in progress.\n"),
-        TextSpan(
-        text: "Do NOT reset your OpenEarable.\n",
-        style: baseStyle.copyWith(fontWeight: FontWeight.bold),
-        ),
-        TextSpan(text: "Remaining: ${_format(remaining)}"),
-      ],
+        style: baseStyle,
+        children: [
+          TextSpan(text: "Firmware verification in progress.\n"),
+          TextSpan(
+            text: "Do NOT reset your OpenEarable.\n",
+            style: baseStyle.copyWith(fontWeight: FontWeight.bold),
+          ),
+          TextSpan(text: "Remaining: ${_format(remaining)}"),
+        ],
       ),
     );
   }
@@ -74,7 +76,8 @@ class _FotaVerificationBannerState extends State<FotaVerificationBanner> {
 
 void showFotaVerificationBanner(BuildContext context) {
   final controller = Provider.of<AppBannerController>(context, listen: false);
-  controller.showBanner((id) => AppBanner(
+  controller.showBanner(
+    (id) => AppBanner(
       content: FotaVerificationBanner(key: ValueKey(id)),
       backgroundColor: Colors.orange,
       key: ValueKey(id),

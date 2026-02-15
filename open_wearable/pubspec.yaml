@@ -53,6 +53,8 @@ dependencies:
   flutter_archive: ^6.0.3
   shared_preferences: ^2.5.3
   url_launcher: ^6.3.2
+  flutter_tts: ^4.0.2
+  flutter_airpods: ^1.0.5
 
 dev_dependencies:
   flutter_test:

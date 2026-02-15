@@ -29,15 +29,15 @@ class _AudioModeWidgetState extends State<AudioModeWidget> {
     setState(() {
       _selectedAudioMode = mode;
     });
-    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return PlatformWidget(
-      cupertino:(context, platform) => CupertinoSlidingSegmentedControl(
+      cupertino: (context, platform) => CupertinoSlidingSegmentedControl(
         children: {
           for (var item in widget.device.availableAudioModes)
-            item : PlatformText(item.key),
+            item: PlatformText(item.key),
         },
         onValueChanged: (AudioMode? mode) {
           if (mode == null) return;
@@ -49,23 +49,22 @@ class _AudioModeWidgetState extends State<AudioModeWidget> {
         groupValue: _selectedAudioMode,
       ),
       material: (context, platform) => SegmentedButton<AudioMode>(
-        segments: 
-          widget.device.availableAudioModes.map((item) {
-            return ButtonSegment<AudioMode>(
-              value: item,
-              label: PlatformText(item.key),
-            );
-          }).toList(),
-          onSelectionChanged: (Set<AudioMode> selected) {
-            if (selected.isEmpty) return;
-            widget.device.setAudioMode(selected.first);
-            setState(() {
-              _selectedAudioMode = selected.first;
-            });
-          },
-          selected: _selectedAudioMode != null ? { _selectedAudioMode! } : {},
-          emptySelectionAllowed: true,
-        ),
+        segments: widget.device.availableAudioModes.map((item) {
+          return ButtonSegment<AudioMode>(
+            value: item,
+            label: PlatformText(item.key),
+          );
+        }).toList(),
+        onSelectionChanged: (Set<AudioMode> selected) {
+          if (selected.isEmpty) return;
+          widget.device.setAudioMode(selected.first);
+          setState(() {
+            _selectedAudioMode = selected.first;
+          });
+        },
+        selected: _selectedAudioMode != null ? {_selectedAudioMode!} : {},
+        emptySelectionAllowed: true,
+      ),
     );
   }
 }

@@ -100,7 +100,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       );
     });
 
-    _wearableProvEventSub = wearablesProvider.wearableEventStream.listen((event) {
+    _wearableProvEventSub =
+        wearablesProvider.wearableEventStream.listen((event) {
       if (!mounted) return;
       // show a banner using AppBannerController
       final appBannerController = context.read<AppBannerController>();
@@ -124,8 +125,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             content: Text(
               event.description,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: textColor,
-              ),
+                    color: textColor,
+                  ),
             ),
             backgroundColor: backgroundColor,
             key: ValueKey(id),

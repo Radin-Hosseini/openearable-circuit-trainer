@@ -20,22 +20,29 @@ class SensorValuesPage extends StatelessWidget {
           if (wearable is SensorManager) {
             for (Sensor sensor in (wearable as SensorManager).sensors) {
               if (!_sensorDataProvider.containsKey((wearable, sensor))) {
-                _sensorDataProvider[(wearable, sensor)] = SensorDataProvider(sensor: sensor);
+                _sensorDataProvider[(wearable, sensor)] =
+                    SensorDataProvider(sensor: sensor);
               }
               charts.add(
                 ChangeNotifierProvider.value(
                   value: _sensorDataProvider[(wearable, sensor)],
-                  child: SensorValueCard(sensor: sensor, wearable: wearable,),
+                  child: SensorValueCard(
+                    sensor: sensor,
+                    wearable: wearable,
+                  ),
                 ),
               );
             }
           }
         }
 
-        _sensorDataProvider.removeWhere((key, _) =>
-          !wearablesProvider.wearables.any((device) => device is SensorManager
-          && device == key.$1
-          && (device as SensorManager).sensors.contains(key.$2),),
+        _sensorDataProvider.removeWhere(
+          (key, _) => !wearablesProvider.wearables.any(
+            (device) =>
+                device is SensorManager &&
+                device == key.$1 &&
+                (device as SensorManager).sensors.contains(key.$2),
+          ),
         );
 
         return LayoutBuilder(
@@ -55,12 +62,13 @@ class SensorValuesPage extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.all(10),
       child: charts.isEmpty
-        ? Center(
-          child: PlatformText("No sensors connected", style: Theme.of(context).textTheme.titleLarge),
-        )
-        : ListView(
-          children: charts,
-        ),
+          ? Center(
+              child: PlatformText("No sensors connected",
+                  style: Theme.of(context).textTheme.titleLarge,),
+            )
+          : ListView(
+              children: charts,
+            ),
     );
   }
 
@@ -88,7 +96,8 @@ class SensorValuesPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
             ),
             child: Center(
-              child: PlatformText("No sensors available", style: Theme.of(context).textTheme.titleLarge),
+              child: PlatformText("No sensors available",
+                  style: Theme.of(context).textTheme.titleLarge,),
             ),
           );
         }

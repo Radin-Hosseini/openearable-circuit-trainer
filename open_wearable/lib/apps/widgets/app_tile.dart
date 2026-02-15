@@ -10,25 +10,34 @@ class AppTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PlatformListTile(
-        title: PlatformText(app.title),
-        subtitle: PlatformText(app.description),
-        leading: SizedBox(
-          height: 50.0,
-          width: 50.0,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8.0),
-            child: Image.asset(
-              app.logoPath,
-              fit: BoxFit.cover,
-            ),
+      title: PlatformText(app.title),
+      subtitle: PlatformText(app.description),
+      leading: SizedBox(
+        height: 50.0,
+        width: 50.0,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(8.0),
+          child: Image.asset(
+            app.logoPath,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              return Container(
+                color: Colors.grey[300],
+                child: Icon(
+                  Icons.fitness_center,
+                  color: Colors.grey[600],
+                ),
+              );
+            },
           ),
         ),
-        onTap: () {
-          Navigator.push(
-            context,
-            platformPageRoute(context: context, builder: (context) => app.widget),
-          );
-        },
-      );
+      ),
+      onTap: () {
+        Navigator.push(
+          context,
+          platformPageRoute(context: context, builder: (context) => app.widget),
+        );
+      },
+    );
   }
 }

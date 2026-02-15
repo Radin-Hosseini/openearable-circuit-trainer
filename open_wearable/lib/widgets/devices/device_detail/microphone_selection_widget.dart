@@ -12,7 +12,8 @@ class MicrophoneSelectionWidget extends StatefulWidget {
   });
 
   @override
-  State<MicrophoneSelectionWidget> createState() => _MicrophoneSelectionWidgetState();
+  State<MicrophoneSelectionWidget> createState() =>
+      _MicrophoneSelectionWidgetState();
 }
 
 class _MicrophoneSelectionWidgetState extends State<MicrophoneSelectionWidget> {
@@ -29,15 +30,15 @@ class _MicrophoneSelectionWidgetState extends State<MicrophoneSelectionWidget> {
     setState(() {
       _selectedMicrophone = mode;
     });
-    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return PlatformWidget(
-      cupertino:(context, platform) => CupertinoSlidingSegmentedControl(
+      cupertino: (context, platform) => CupertinoSlidingSegmentedControl(
         children: {
           for (var item in widget.device.availableMicrophones)
-            item : PlatformText(item.key),
+            item: PlatformText(item.key),
         },
         onValueChanged: (Microphone? mode) {
           if (mode == null) return;
@@ -49,23 +50,22 @@ class _MicrophoneSelectionWidgetState extends State<MicrophoneSelectionWidget> {
         groupValue: _selectedMicrophone,
       ),
       material: (context, platform) => SegmentedButton<Microphone>(
-        segments: 
-          widget.device.availableMicrophones.map((item) {
-            return ButtonSegment<Microphone>(
-              value: item,
-              label: PlatformText(item.key),
-            );
-          }).toList(),
-          onSelectionChanged: (Set<Microphone> selected) {
-            if (selected.isEmpty) return;
-            widget.device.setMicrophone(selected.first);
-            setState(() {
-              _selectedMicrophone = selected.first;
-            });
-          },
-          selected: _selectedMicrophone != null ? { _selectedMicrophone! } : {},
-          emptySelectionAllowed: true,
-        ),
+        segments: widget.device.availableMicrophones.map((item) {
+          return ButtonSegment<Microphone>(
+            value: item,
+            label: PlatformText(item.key),
+          );
+        }).toList(),
+        onSelectionChanged: (Set<Microphone> selected) {
+          if (selected.isEmpty) return;
+          widget.device.setMicrophone(selected.first);
+          setState(() {
+            _selectedMicrophone = selected.first;
+          });
+        },
+        selected: _selectedMicrophone != null ? {_selectedMicrophone!} : {},
+        emptySelectionAllowed: true,
+      ),
     );
   }
 }
